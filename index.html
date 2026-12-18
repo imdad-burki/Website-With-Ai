@@ -210,16 +210,57 @@ section{position:relative;padding:clamp(72px,11vw,130px) 0;scroll-margin-top:96p
 .phil p{font-size:.97rem;color:#c9cdbb;font-weight:500}
 .cap-head{margin:64px 0 8px;font-family:var(--jelly-font);font-size:1.9rem;font-weight:800}
 .cap-note{color:#a9ad9b;font-weight:600;font-size:.94rem}
-.caps{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:flex-start;margin-top:6px}
-.cap-hang{display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;
-  animation:swing var(--sw,5.4s) ease-in-out infinite;animation-delay:var(--sd,0s)}
-.cap{font-family:var(--jelly-font);font-weight:700;font-size:1.05rem;padding:17px 26px;color:var(--ink);position:relative;
-  border-radius:999px 999px 999px 28px;box-shadow:inset 0 3px 4px rgba(255,255,255,.8),inset 0 -7px 11px rgba(0,0,0,.17),0 16px 26px -12px rgba(0,0,0,.6);
-  transition:transform .45s var(--spring)}
-.cap::after{content:"";position:absolute;left:14%;top:8%;width:44%;height:30%;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,0));transform:rotate(-14deg);pointer-events:none}
-.cap:hover{transform:scale(1.1,.96) rotate(-2deg)}
-.cap:active{transform:scale(.9,.84)}
-.cap.sel{outline:3.5px solid #fff;outline-offset:3px}
+/* ---------- the jelly tree ---------- */
+.jelly-tree{position:relative;width:min(880px,100%);margin:18px auto 0;aspect-ratio:1000/840}
+.canopy-blob{position:absolute;border-radius:50% 50% 48% 52%/56% 56% 44% 44%;pointer-events:none;
+  box-shadow:inset -18px -24px 44px rgba(20,80,20,.20),inset 14px 18px 34px rgba(255,255,255,.38);
+  animation:canopyMorph 9s ease-in-out infinite}
+@keyframes canopyMorph{0%,100%{border-radius:50% 50% 48% 52%/56% 56% 44% 44%;transform:scale(1,1)}50%{border-radius:46% 54% 54% 46%/48% 48% 58% 42%;transform:scale(1.025,.975)}}
+.cb1{left:6%;top:0;width:58%;height:52%;background:radial-gradient(circle at 36% 26%,rgba(232,255,178,.92),rgba(168,217,46,.78) 58%,rgba(111,156,16,.72))}
+.cb2{right:4%;top:2%;width:56%;height:50%;background:radial-gradient(circle at 36% 26%,rgba(196,247,224,.92),rgba(79,201,180,.72) 58%,rgba(23,122,110,.66));animation-delay:1.6s}
+.cb3{left:22%;top:22%;width:56%;height:44%;background:radial-gradient(circle at 36% 26%,rgba(244,255,201,.9),rgba(185,227,92,.74) 58%,rgba(111,156,16,.68));animation-delay:3s}
+.tree-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tree-ground{position:absolute;left:50%;bottom:1.5%;transform:translateX(-50%);width:64%;height:11%;pointer-events:none;
+  border-radius:50%;background:radial-gradient(ellipse at 50% 32%,#d8f79a,#a8d92e 55%,#6f9c10);
+  box-shadow:inset 0 8px 14px rgba(255,255,255,.55),inset 0 -12px 20px rgba(60,95,0,.35),0 22px 34px -18px rgba(0,0,0,.65)}
+.tree-ground i{position:absolute;width:11px;height:11px;border-radius:50% 50% 46% 54%/56% 56% 44% 44%;
+  box-shadow:inset 2px 3px 4px rgba(255,255,255,.8)}
+.tree-face{position:absolute;left:50%;top:73%;transform:translate(-50%,-50%);width:74px;pointer-events:none;z-index:3}
+.tree-face .tf-eyes{display:flex;justify-content:space-between;padding:0 8px}
+.tree-face .tf-eye{width:13px;height:16px;border-radius:50%;background:#2b1c10;position:relative;animation:blink 4.6s ease-in-out infinite;transform-origin:50% 50%}
+.tree-face .tf-eye::after{content:"";position:absolute;left:22%;top:14%;width:36%;height:36%;border-radius:50%;background:#fff}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
+.tree-face .tf-mouth{width:26px;height:14px;margin:5px auto 0;border-bottom:4px solid #2b1c10;border-radius:50%}
+.tree-face .tf-cheek{position:absolute;top:52%;width:20px;height:12px;border-radius:50%;background:rgba(255,120,90,.55);filter:blur(2px)}
+.sparkle{position:absolute;pointer-events:none;z-index:2;color:#ffe9a8;font-size:1rem;animation:sparkleFloat 3.6s ease-in-out infinite;text-shadow:0 0 10px rgba(255,217,102,.9)}
+@keyframes sparkleFloat{0%,100%{transform:translateY(0) scale(.8) rotate(0deg);opacity:.45}50%{transform:translateY(-14px) scale(1.15) rotate(24deg);opacity:1}}
+.leaf-pos{position:absolute;transform:translate(-50%,-50%);z-index:4}
+.leaf{font-family:var(--jelly-font);font-weight:800;font-size:clamp(.78rem,2.1vw,1.02rem);letter-spacing:.02em;
+  color:var(--ink);padding:24px 30px 24px 34px;position:relative;white-space:nowrap;line-height:1.15;text-align:center;
+  border-radius:72% 16% 72% 16%/82% 22% 82% 22%;
+  box-shadow:inset 0 4px 5px rgba(255,255,255,.85),inset -6px -9px 15px rgba(0,0,0,.16),inset 8px 10px 18px rgba(255,255,255,.35),0 18px 28px -13px rgba(0,0,0,.62);
+  transform-origin:8% 92%;animation:leafSway var(--sw,5s) ease-in-out infinite;animation-delay:var(--sd,0s);
+  transition:filter .3s}
+.leaf::before{content:"";position:absolute;left:9%;top:84%;width:44%;height:2.5px;border-radius:3px;
+  background:linear-gradient(90deg,rgba(22,24,36,.28),rgba(22,24,36,.05));transform:rotate(-38deg);transform-origin:0 50%;pointer-events:none}
+.leaf::after{content:"";position:absolute;left:15%;top:9%;width:42%;height:26%;border-radius:50%;
+  background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,0));transform:rotate(-16deg);pointer-events:none}
+.leaf .leaf-dot{position:absolute;right:13%;bottom:16%;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.75);pointer-events:none}
+@keyframes leafSway{0%,100%{transform:rotate(calc(var(--tilt,0deg) - 2.6deg)) translateY(0)}50%{transform:rotate(calc(var(--tilt,0deg) + 2.6deg)) translateY(-5px)}}
+.leaf:hover{filter:brightness(1.07) saturate(1.08)}
+.leaf:active{filter:brightness(1.1)}
+.leaf.sel{outline:3.5px solid #fff;outline-offset:3px;filter:brightness(1.09) saturate(1.12)}
+.leaf.squash{animation:leafSquash .65s var(--spring)}
+@keyframes leafSquash{0%{transform:rotate(var(--tilt,0deg)) scale(1,1)}32%{transform:rotate(var(--tilt,0deg)) scale(1.2,.76)}58%{transform:rotate(var(--tilt,0deg)) scale(.88,1.18)}80%{transform:rotate(var(--tilt,0deg)) scale(1.06,.94)}100%{transform:rotate(var(--tilt,0deg)) scale(1,1)}}
+.mini-leaf{position:absolute;pointer-events:none;z-index:3;border-radius:88% 14% 88% 14%/92% 18% 92% 18%;
+  box-shadow:inset 0 3px 4px rgba(255,255,255,.8),inset -4px -6px 10px rgba(0,0,0,.15);
+  transform-origin:8% 92%;animation:leafSway var(--sw,4.6s) ease-in-out infinite;animation-delay:var(--sd,0s)}
+@media(max-width:640px){
+  .jelly-tree{aspect-ratio:1000/1180}
+  .leaf{white-space:normal;max-width:106px;padding:14px 11px 14px 14px;font-size:.63rem;letter-spacing:0}
+  .tree-face{width:58px}
+  .sparkle{font-size:.8rem}
+}
 .cap-caption{margin-top:30px;background:rgba(255,249,236,.07);border:1.5px dashed rgba(168,217,46,.5);border-radius:30px 30px 30px 12px;padding:22px 26px;font-size:1.04rem;font-weight:600;color:#eef0e2;min-height:76px;display:flex;align-items:center}
 .cap-caption b{color:#c9ef63}
 @media(max-width:920px){.philosophy{grid-template-columns:1fr}}
@@ -360,8 +401,6 @@ footer{background:rgba(17,19,28,.94);color:var(--ivory);border-radius:56px 56px 
 .foot-links{display:flex;flex-wrap:wrap;gap:6px}
 .foot-links a{padding:10px 15px;border-radius:999px;font-weight:700;font-size:.93rem;color:#d8dbc9;transition:all .35s var(--spring);min-height:42px;display:flex;align-items:center}
 .foot-links a:hover{background:var(--lime);color:var(--ink);transform:scale(1.07,.95) rotate(-1deg)}
-.to-top{display:inline-flex;align-items:center;gap:10px;font-weight:800;background:rgba(255,249,236,.1);border:1.5px solid rgba(255,249,236,.25);padding:13px 23px;border-radius:999px;transition:all .4s var(--spring);min-height:50px}
-.to-top:hover{background:var(--lime);color:var(--ink);transform:translateY(-4px) scale(1.04,.97)}
 .copyright{margin-top:26px;color:#9ba08c;font-weight:600;font-size:.9rem;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
 .foot-mascot{position:absolute;right:5%;top:64px;width:88px;height:82px;background:radial-gradient(circle at 34% 26%,#f4ffc9,#c9ef63 40%,var(--lime) 68%,#86bd1c);
   transform-origin:50% -48px;animation:swing 5.4s ease-in-out infinite;cursor:pointer}
@@ -479,10 +518,54 @@ footer{background:rgba(17,19,28,.94);color:var(--ivory);border-radius:56px 56px 
           <div class="phil"><h3>Working philosophy</h3><p>Build it, break it, learn from it, rebuild it better. Experiments first — polish always.</p></div>
         </div>
       </div>
-      <h3 class="cap-head reveal">What I play with</h3>
-      <p class="cap-note reveal">Tap a hanging jelly to see what it means in my world.</p>
-      <div class="caps reveal" id="caps"></div>
-      <div class="cap-caption reveal" id="capCaption" role="status">Pick a capability above — each one is a living part of the universe.</div>
+      <h3 class="cap-head reveal">My jelly tree 🌳</h3>
+      <p class="cap-note reveal">Every leaf is something I play with. Tap a leaf — it squishes, and tells you what it means in my world.</p>
+      <div class="jelly-tree reveal" id="jellyTree" role="group" aria-label="Jelly tree of capabilities">
+        <div class="canopy-blob cb1" aria-hidden="true"></div>
+        <div class="canopy-blob cb2" aria-hidden="true"></div>
+        <div class="canopy-blob cb3" aria-hidden="true"></div>
+        <svg class="tree-svg" viewBox="0 0 1000 840" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="trunkGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#f2b879"/><stop offset=".45" stop-color="#d98a4b"/>
+              <stop offset="1" stop-color="#a85a28"/>
+            </linearGradient>
+          </defs>
+          <g fill="none" stroke="url(#trunkGrad)" stroke-linecap="round">
+            <path d="M500 520 C420 400 320 220 235 105" stroke-width="25"/>
+            <path d="M500 500 C505 360 515 220 520 105" stroke-width="27"/>
+            <path d="M500 520 C590 400 700 230 785 105" stroke-width="25"/>
+            <path d="M495 555 C400 470 300 360 215 262" stroke-width="19"/>
+            <path d="M500 545 C500 450 500 350 500 262" stroke-width="21"/>
+            <path d="M505 555 C610 470 705 365 780 262" stroke-width="19"/>
+            <path d="M492 600 C410 545 330 470 255 418" stroke-width="15"/>
+            <path d="M500 590 C512 530 522 478 530 430" stroke-width="15"/>
+            <path d="M508 600 C600 545 705 475 790 418" stroke-width="15"/>
+          </g>
+          <path d="M452 820 C458 700 466 590 478 500 C484 458 516 458 522 500 C534 590 542 700 548 820 C548 845 452 845 452 820 Z" fill="url(#trunkGrad)"/>
+          <ellipse cx="482" cy="640" rx="13" ry="105" fill="rgba(255,255,255,.38)"/>
+          <ellipse cx="430" cy="826" rx="58" ry="20" fill="#c4763a"/>
+          <ellipse cx="572" cy="826" rx="58" ry="20" fill="#b96a32"/>
+        </svg>
+        <span class="sparkle" style="left:9%;top:8%" aria-hidden="true">✦</span>
+        <span class="sparkle" style="right:8%;top:14%;animation-delay:1.2s" aria-hidden="true">✦</span>
+        <span class="sparkle" style="left:44%;top:3%;animation-delay:2.1s" aria-hidden="true">✦</span>
+        <span class="sparkle" style="right:16%;top:52%;animation-delay:.6s" aria-hidden="true">✦</span>
+        <span class="sparkle" style="left:12%;top:56%;animation-delay:1.7s" aria-hidden="true">✦</span>
+        <div class="tree-face" aria-hidden="true">
+          <span class="tf-cheek" style="left:-4px"></span><span class="tf-cheek" style="right:-4px"></span>
+          <div class="tf-eyes"><span class="tf-eye"></span><span class="tf-eye"></span></div>
+          <div class="tf-mouth"></div>
+        </div>
+        <div class="tree-ground" aria-hidden="true">
+          <i style="left:14%;top:34%;background:#f492c4"></i>
+          <i style="left:24%;top:58%;background:#ffd166"></i>
+          <i style="right:16%;top:38%;background:#ff8a70"></i>
+          <i style="right:27%;top:62%;background:#f492c4"></i>
+          <i style="left:46%;top:70%;background:#fff"></i>
+        </div>
+      </div>
+      <div class="cap-caption reveal" id="capCaption" role="status">Pick a leaf on the tree — each one is a living part of the universe. 🍃</div>
     </div>
   </div>
 </section>
@@ -567,7 +650,6 @@ footer{background:rgba(17,19,28,.94);color:var(--ivory);border-radius:56px 56px 
         <a href="#home">Home</a><a href="#about">About Me</a><a href="#universe">My Universe</a>
         <a href="#/projects">Projects</a><a href="#/experiments">Experiments</a><a href="#contact">Contact</a>
       </nav>
-      <button class="to-top" id="toTop">Back to top ↑</button>
     </div>
     <nav class="foot-links" aria-label="Social links" style="margin-top:14px">
       <a href="https://facebook.com/profile.php?id=61592869760914" target="_blank" rel="noopener">Facebook ↗</a>
@@ -859,40 +941,59 @@ var revTicks=0, revTimer=setInterval(function(){
   setTimeout(function(){say("Hi, I'm the jelly. Drag me!")},1400);
 })();
 
-/* ---------- capabilities: hanging jellies ---------- */
+/* ---------- capabilities: leaves on the jelly tree ---------- */
 (function(){
+  /* name, colour, meaning, x%, y%, tilt */
   var caps=[
-    ["AI SYSTEMS","#c9ef63","Intelligent systems that think, decide and act — built around real problems, not demos."],
-    ["AI AGENTS","#f7c948","Specialized agents and assistants that plan, use tools and get work done."],
-    ["AUTOMATION","#4fc9b4","Workflows that run themselves — repetitive work handed to machines, creativity kept human."],
-    ["AI CONTENT CREATION","#ff8a70","Content born from AI pipelines: ideas, visuals and stories produced at a new speed."],
-    ["FILMMAKING","#a98bf0","Cinematic AI films — direction, mood and story first, technology in service of the frame."],
-    ["VIDEO PRODUCTION","#f492c4","Short-form and long-form video built to hold attention from the first second."],
-    ["WEBSITE DEVELOPMENT","#7db8f5","Living websites like this one — interactive, organic and impossible to ignore."],
-    ["CREATIVE TECHNOLOGY","#b9e35c","Where code meets art: shaders, physics, motion and interfaces that feel alive."],
-    ["DIGITAL EXPERIENCES","#ffd166","Products and experiences people remember — designed to be explored, not just used."]
+    ["AUTOMATION","#4fc9b4","Workflows that run themselves — repetitive work handed to machines, creativity kept human.",23.5,12.5,-7],
+    ["AI SYSTEMS","#c9ef63","Intelligent systems that think, decide and act — built around real problems, not demos.",52,11.5,3],
+    ["AI AGENTS","#f7c948","Specialized agents and assistants that plan, use tools and get work done.",78.5,12.5,7],
+    ["FILMMAKING","#a98bf0","Cinematic AI films — direction, mood and story first, technology in service of the frame.",21.5,31,-5],
+    ["VIDEO PRODUCTION","#f492c4","Short-form and long-form video built to hold attention from the first second.",50,29.5,4],
+    ["AI CONTENT CREATION","#ff8a70","Content born from AI pipelines: ideas, visuals and stories produced at a new speed.",77,31,6],
+    ["WEBSITE DEVELOPMENT","#7db8f5","Living websites like this one — interactive, organic and impossible to ignore.",25.5,49.5,-6],
+    ["CREATIVE TECHNOLOGY","#b9e35c","Where code meets art: shaders, physics, motion and interfaces that feel alive.",53,48,3],
+    ["DIGITAL EXPERIENCES","#ffd166","Products and experiences people remember — designed to be explored, not just used.",78.5,49.5,7]
   ];
-  var wrap=$("#caps"), caption=$("#capCaption");
+  var tree=$("#jellyTree"), caption=$("#capCaption");
+  /* tiny unlabelled jelly leaves filling the canopy */
+  [[37,20,34,"#8fe3c0",-14],[65,20,30,"#ffe9a8",12],[35,40,28,"#ffc9bc",10],[66,40,32,"#d9ccff",-12],
+   [13,42,26,"#b9e35c",-18],[90,42,26,"#8fe3c0",16],[40,58,24,"#f492c4",-10],[64,59,24,"#7db8f5",12]
+  ].forEach(function(m,i){
+    var d=document.createElement("span");
+    d.className="mini-leaf"; d.setAttribute("aria-hidden","true");
+    d.style.left=m[0]+"%"; d.style.top=m[1]+"%";
+    d.style.width=m[2]+"px"; d.style.height=Math.round(m[2]*.82)+"px";
+    d.style.background="linear-gradient(150deg,rgba(255,255,255,.7),rgba(255,255,255,.1) 50%),"+m[3];
+    d.style.setProperty("--tilt",m[4]+"deg");
+    d.style.setProperty("--sw",(4.2+(i%3)*.6)+"s");
+    d.style.setProperty("--sd",(-i*.55)+"s");
+    tree.appendChild(d);
+  });
   caps.forEach(function(c,i){
-    var hang=document.createElement("div");
-    hang.className="cap-hang";
-    hang.style.setProperty("--sw",(4.6+(i%4)*.55)+"s");
-    hang.style.setProperty("--sd",(-i*.7)+"s");
-    var string=document.createElement("span");
-    string.className="string light";
-    string.style.height=(34+((i*37)%64))+"px";
-    var knot=document.createElement("span");
-    knot.className="knot";
+    var pos=document.createElement("div");
+    pos.className="leaf-pos";
+    pos.style.left=c[3]+"%"; pos.style.top=c[4]+"%";
     var b=document.createElement("button");
-    b.className="cap"; b.textContent=c[0];
-    b.style.background="linear-gradient(160deg,rgba(255,255,255,.55),transparent 45%),"+c[1];
+    b.className="leaf"; b.type="button";
+    b.setAttribute("aria-pressed","false");
+    b.setAttribute("aria-label",c[0]+" — tap to see what it means");
+    b.innerHTML=c[0]+'<span class="leaf-dot" aria-hidden="true"></span>';
+    b.style.background="linear-gradient(155deg,rgba(255,255,255,.72),rgba(255,255,255,.14) 48%),"+c[1];
+    b.style.setProperty("--tilt",c[5]+"deg");
+    b.style.setProperty("--sw",(4.8+(i%4)*.55)+"s");
+    b.style.setProperty("--sd",(-i*.65)+"s");
     b.addEventListener("click",function(){
-      $all(".cap",wrap).forEach(function(x){x.classList.remove("sel")});
-      b.classList.add("sel");
-      caption.innerHTML="<span><b>"+c[0]+"</b> — "+c[2]+"</span>";
+      $all(".leaf",tree).forEach(function(x){x.classList.remove("sel");x.setAttribute("aria-pressed","false")});
+      b.classList.add("sel"); b.setAttribute("aria-pressed","true");
+      b.classList.remove("squash"); void b.offsetWidth; b.classList.add("squash");
+      caption.innerHTML="<span>🍃 <b>"+c[0]+"</b> — "+c[2]+"</span>";
     });
-    hang.appendChild(string); hang.appendChild(knot); hang.appendChild(b);
-    wrap.appendChild(hang);
+    b.addEventListener("animationend",function(e){
+      if(e.animationName==="leafSquash") b.classList.remove("squash");
+    });
+    pos.appendChild(b);
+    tree.appendChild(pos);
   });
 })();
 
@@ -1248,9 +1349,6 @@ var Lab=(function(){
 
 /* ---------- footer ---------- */
 $("#year").textContent=new Date().getFullYear();
-$("#toTop").addEventListener("click",function(){
-  window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});
-});
 (function(){
   var fm=$("#footMascot");
   function bounce(){
