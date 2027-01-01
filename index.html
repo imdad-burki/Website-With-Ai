@@ -87,7 +87,29 @@ section#files{padding:56px 5vw}
 .dl{padding:11px;font-size:15px;border-radius:10px}
 .coming{min-height:210px;font-size:20px;padding:20px}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}.card .body{padding:10px;gap:8px}.card h3{font-size:13px}.dl{padding:10px 6px;font-size:14px}.coming{min-height:150px;font-size:16px}section#files{padding:44px 4vw}}
-</style></head><body>
+
+/* 3D upgrade */
+html{scroll-behavior:smooth}body{overflow-x:hidden}
+:focus-visible{outline:3px solid #8b6cf0;outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:-999px;top:0;background:var(--p);color:#fff;padding:12px 18px;z-index:99;border-radius:0 0 12px 0;font-weight:800}.skip:focus{left:0}
+header{background:rgba(255,255,255,.82);backdrop-filter:blur(14px) saturate(1.4)}
+.hero{perspective:1200px;position:relative}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 80% 20%,rgba(139,108,240,.18),transparent 60%),radial-gradient(500px 260px at 10% 90%,rgba(91,60,196,.12),transparent 60%);pointer-events:none}
+.freewrap{transform-style:preserve-3d;will-change:transform}
+#gl3d{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
+.free-inner{z-index:2;transform:translateZ(60px);text-shadow:0 2px 18px rgba(30,16,80,.45)}
+.free{z-index:3;transform:rotate(-10deg) translateZ(80px)}
+.card{transform-style:preserve-3d;will-change:transform;transition:box-shadow .25s}
+.card .thumb img{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.card:hover .thumb img{transform:scale(1.06)}
+.card .body{transform:translateZ(28px)}
+.dl{transition:transform .15s,background .15s}.dl:hover{transform:translateY(-1px)}.dl:active{transform:scale(.98)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.cta{position:relative;overflow:hidden;box-shadow:0 30px 60px rgba(91,60,196,.30)}
+.cta:before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;border:2px dashed rgba(255,255,255,.25);right:-180px;top:-260px;animation:spin 30s linear infinite}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style></head><body><a class="skip" href="#files">Skip to downloads</a>
 <header><a class="logo" href="#">Skill<span>Hub</span></a><nav><a href="#">Home</a><a href="#files">Automation Files</a><a href="#about">About Us</a><a href="#contact">Contact</a></nav></header>
 <div class="hero"><div>
 <span class="badge">BEST QUALITY AUTOMATION SKILLS</span>
@@ -110,10 +132,74 @@ section#files{padding:56px 5vw}
 <div class="card coming">Coming Soon 🔜</div>
 </div></section>
 <section id="about" style="padding-top:0"><div class="cta" id="contact"><h2>Get Free Automation Files &amp; Contact Us</h2><p>Drop your email and we will send new free automation files as they drop.</p>
-<form id="contactForm"><input name="email" type="email" required placeholder="Your email address"><input name="message" type="text" placeholder="Your message (optional)"><button class="btn" type="submit" id="sendBtn">Send</button></form><p id="formMsg" style="margin-top:16px;font-weight:700"></p><p style="margin-top:10px;opacity:.9;font-size:14px">burkiimdad6@gmail.com</p>
+<form id="contactForm"><input aria-label="Your email address" name="email" type="email" required placeholder="Your email address"><input aria-label="Your message" name="message" type="text" placeholder="Your message (optional)"><button class="btn" type="submit" id="sendBtn">Send</button></form><p id="formMsg" style="margin-top:16px;font-weight:700"></p><p style="margin-top:10px;opacity:.9;font-size:14px">burkiimdad6@gmail.com</p>
 <script>document.getElementById('contactForm').addEventListener('submit',async function(e){e.preventDefault();var b=document.getElementById('sendBtn'),m=document.getElementById('formMsg');b.disabled=true;b.textContent='Sending...';m.textContent='';try{var r=await fetch('https://formsubmit.co/ajax/burkiimdad6@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({email:this.email.value,message:this.message.value||'I want free automation files',_subject:'SkillHub - Free Automation Files'})});var d=await r.json().catch(function(){return{}});if(r.ok&&String(d.success)==='true'){m.textContent='Message sent successfully. Thank you!';this.reset()}else{m.textContent='Message could not be sent right now. Please try again.'}}catch(err){m.textContent='Message could not be sent right now. Please try again.'}b.disabled=false;b.textContent='Send'})</script></div></section>
 <section class="join"><a class="btn" href="https://whatsapp.com/channel/0029VbDo2JzKbYMTw44SB810" target="_blank" rel="noopener">Join Our Channel</a></section>
 <footer style="text-align:center"><div class="logo" style="text-align:center">Skill<span>Hub</span></div><p style="margin:14px auto 0;line-height:1.6;max-width:560px">Free automation skills for YouTube, Facebook and TikTok creators. Instant download, lifetime access, 100% free.</p><div class="copy" style="margin-top:28px">&copy; 2026 SkillHub. All files 100% free.</div></footer>
 <script src="downloads/money-whatif-animation-data.js"></script><script src="downloads/parchment-explainer-data.js"></script>
 <script>function dlSkill(){var b=atob(window.SKILL_B64),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);var u=URL.createObjectURL(new Blob([a]));var l=document.createElement('a');l.href=u;l.download='money-whatif-animation.skill';l.click();setTimeout(function(){URL.revokeObjectURL(u)},4000)}function dlParchment(){var b=atob(window.PARCHMENT_B64),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);var u=URL.createObjectURL(new Blob([a]));var l=document.createElement('a');l.href=u;l.download='parchment-explainer.skill';l.click();setTimeout(function(){URL.revokeObjectURL(u)},4000)}</script>
+
+<script>
+(function(){
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.card,.sec-h,.cta,.feat').forEach(function(el){el.classList.add('reveal')});
+if('IntersectionObserver' in window&&!reduce){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)})}
+else document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});
+if(!reduce&&matchMedia('(hover:hover)').matches){
+document.querySelectorAll('.card').forEach(function(c){
+ c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(700px) rotateY('+(x*10)+'deg) rotateX('+(-y*10)+'deg) translateY(-4px)';c.style.boxShadow='0 24px 44px rgba(91,60,196,.22)'});
+ c.addEventListener('pointerleave',function(){c.style.transform='';c.style.boxShadow=''});
+});
+var fw=document.querySelector('.freewrap');
+if(fw){fw.addEventListener('pointermove',function(e){var r=fw.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;fw.style.transform='rotateY('+(x*7)+'deg) rotateX('+(-y*7)+'deg)'});
+fw.addEventListener('pointerleave',function(){fw.style.transform=''})}
+}
+})();
+</script>
+<script type="importmap">{"imports":{"three":"./three.min.js"}}</script>
+<script type="module">
+try{
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches) throw 0;
+ const THREE=await import('three');
+ const wrap=document.querySelector('.freewrap'); if(!wrap) throw 0;
+ const canvas=document.createElement('canvas'); canvas.id='gl3d'; canvas.setAttribute('aria-hidden','true');
+ wrap.insertBefore(canvas,wrap.querySelector('.free-inner'));
+ const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
+ const scene=new THREE.Scene();
+ const cam=new THREE.PerspectiveCamera(45,1,.1,100); cam.position.z=9;
+ const knot=new THREE.Mesh(new THREE.TorusKnotGeometry(1.55,.46,140,20),
+   new THREE.MeshStandardMaterial({color:0xb79cff,emissive:0x5b3cc4,emissiveIntensity:.55,metalness:.35,roughness:.25,transparent:true,opacity:.8}));
+ knot.position.set(2.1,1.15,-2.2);knot.scale.setScalar(.78); scene.add(knot);
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(2.7,.035,12,120),
+   new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.5}));
+ ring.rotation.x=1.25; ring.position.copy(knot.position); scene.add(ring);
+ const ico=new THREE.Mesh(new THREE.IcosahedronGeometry(.55,0),
+   new THREE.MeshStandardMaterial({color:0xd9ccff,metalness:.4,roughness:.3,flatShading:true}));
+ ico.position.set(-3,1.7,-.5); scene.add(ico);
+ const ico2=ico.clone(); ico2.scale.setScalar(.65); ico2.position.set(3.1,-1.6,-.5); scene.add(ico2);
+ const N=innerWidth<640?260:520, pos=new Float32Array(N*3);
+ for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*13;pos[i*3+1]=(Math.random()-.5)*7.5;pos[i*3+2]=(Math.random()-.5)*4-1}
+ const pg=new THREE.BufferGeometry(); pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+ const pts=new THREE.Points(pg,new THREE.PointsMaterial({color:0xffffff,size:.045,transparent:true,opacity:.85}));
+ scene.add(pts);
+ scene.add(new THREE.AmbientLight(0xffffff,1.6));
+ const l1=new THREE.PointLight(0xffd9ff,60); l1.position.set(4,4,5); scene.add(l1);
+ const l2=new THREE.PointLight(0x6ee7ff,35); l2.position.set(-5,-3,4); scene.add(l2);
+ let mx=0,my=0,run=true;
+ addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+ new IntersectionObserver(es=>{run=es[0].isIntersecting}).observe(wrap);
+ function size(){const w=wrap.clientWidth,h=wrap.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+ size(); addEventListener('resize',size);
+ const clock=new THREE.Clock();
+ (function tick(){requestAnimationFrame(tick); if(!run||document.hidden) return;
+  const t=clock.getElapsedTime();
+  knot.rotation.x=t*.28; knot.rotation.y=t*.38; knot.position.y=1.15+Math.sin(t*1.1)*.14;
+  ring.rotation.z=t*.22; ico.rotation.x=t*.7; ico.rotation.y=t*.9; ico2.rotation.y=-t*.8;
+  pts.rotation.y=t*.03;
+  cam.position.x+=(mx*1.4-cam.position.x)*.04; cam.position.y+=(-my*1-cam.position.y)*.04; cam.lookAt(0,0,-1);
+  renderer.render(scene,cam);
+ })();
+}catch(e){/* WebGL/CDN off: gradient hero remains */}
+</script>
 </body></html>
